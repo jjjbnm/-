@@ -71,9 +71,57 @@ async function kv(command, ...args) {
   return data.result;
 }
 
+function isMaintenancePrivileged(profile) {
+  const username = String(profile?.username || '').replace(/^@/, '').toLowerCase();
+  const role = String(profile?.role || '').toLowerCase();
+  return username === 'ban.original'
+    || username === 'retzef_support'
+    || username === 'shirel'
+    || ['owner', 'admin', 'support', 'manager'].includes(role)
+    || String(profile?.accountAccess?.scope || '').toLowerCase() === 'owner';
+}
+
+function maintenanceState(raw) {
+  let state = raw;
+  if (typeof state === 'string') {
+    try { state = JSON.parse(state); } catch (_) { state = null; }
+  }
+  return {
+    closed: state?.closed === true,
+    reason: String(state?.reason || 'האתר סגור לתיקונים נחזור בקרוב').slice(0, 500),
+    updatedAt: String(state?.updatedAt || ''),
+    updatedBy: String(state?.updatedBy || '')
+  };
+}
+
+async function siteState(req, res) {
+  try {
+    const key = 'retzef:site:maintenance';
+    if (req.method === 'GET') {
+      const raw = await kv('get', key);
+      return res.status(200).json({ maintenance: maintenanceState(raw) });
+    }
+    if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
+    const username = getCookie(req, 'retzef_profile_id').toLowerCase();
+    const rawProfile = username ? await kv('get', `retzef:profile:${username}`) : null;
+    const current = typeof rawProfile === 'string' ? JSON.parse(rawProfile) : rawProfile;
+    if (!current || !isMaintenancePrivileged(current)) return res.status(403).json({ error: 'maintenance_owner_or_manager_only' });
+    const input = typeof req.body === 'object' && req.body ? req.body : (() => { try { return JSON.parse(req.body || '{}'); } catch (_) { return {}; } })();
+    const closed = input.closed === true;
+    const reason = String(input.reason || '').trim().slice(0, 500) || 'האתר סגור לתיקונים נחזור בקרוב';
+    const maintenance = { closed, reason, updatedAt: new Date().toISOString(), updatedBy: String(current.username || username).slice(0, 128) };
+    await kv('set', key, JSON.stringify(maintenance));
+    return res.status(200).json({ maintenance });
+  } catch (error) {
+    console.error('site state API:', error.message);
+    return res.status(503).json({ error: error.message === 'profile_storage_not_configured' ? 'storage_not_configured' : 'storage_error' });
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (String(req.query?.accessCheck || '') === '1') return accessCheck(req, res);
+  if (String(req.query?.siteState || '') === '1') return siteState(req, res);
   const username = getCookie(req, 'retzef_profile_id');
   if (!username) return res.status(401).json({ error: 'not_authenticated' });
   const canonicalUsername = username.toLowerCase();

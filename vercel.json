@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/site-state",
+      "destination": "/api/profile?siteState=1"
+    },
+    {
       "source": "/updates/v:version",
       "destination": "/updates/"
     },

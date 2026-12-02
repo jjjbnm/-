@@ -800,6 +800,15 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
 })();
 </script>
 <div id="retzef-access-error" role="alert" aria-live="assertive"><div class="error-box"><h1>לא ניתן להיכנס לאפליקציה</h1><p id="retzef-access-error-text">נדרשת גישה לאינטרנט כדי להשתמש באפליקציה.</p><code id="retzef-access-error-code">RETZEF_OFFLINE</code><p>בדקו את החיבור ונסו שוב.</p><div class="error-actions"><button type="button" onclick="location.reload()">נסה שוב</button><button type="button" class="support" onclick="window.contactSupport(document.getElementById('retzef-access-error-code').textContent,document.getElementById('retzef-access-error-text').textContent)">פנייה לתמיכה והעתקת השגיאה</button></div></div></div>
+<div id="retzef-maintenance-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="retzef-maintenance-title" dir="rtl" style="position:fixed;inset:0;z-index:2147483000;background:linear-gradient(145deg,#070b18 0%,#111936 55%,#1d2550 100%);color:#fff;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Assistant,Arial,sans-serif;overflow:auto;">
+  <div style="width:min(100%,430px);padding:34px 24px;border:1px solid rgba(255,255,255,.18);border-radius:28px;background:rgba(9,13,30,.78);box-shadow:0 24px 80px rgba(0,0,0,.4);backdrop-filter:blur(18px);">
+    <img src="/icons/icon-512.png" alt="לוגו רצף" style="width:96px;height:96px;object-fit:contain;border-radius:24px;margin:0 auto 18px;display:block;">
+    <h1 id="retzef-maintenance-title" style="margin:0 0 12px;font-size:28px;">האתר סגור לתיקונים</h1>
+    <p id="retzef-maintenance-reason" style="margin:0;color:rgba(255,255,255,.8);line-height:1.8;font-size:16px;">האתר סגור לתיקונים נחזור בקרוב</p>
+    <p id="retzef-maintenance-account-message" hidden style="margin:18px 0 0;color:#ffd86b;line-height:1.7;font-size:14px;">החשבון שלך מחובר אך אינו מורשה להיכנס בזמן התחזוקה.</p>
+    <button type="button" id="retzef-maintenance-login" style="margin-top:24px;border:0;border-radius:14px;padding:13px 22px;background:#fff;color:#111936;font-weight:800;cursor:pointer;font-size:15px;">התחברות עם TikTok</button>
+  </div>
+</div>
 
 <script>
   window.contactSupport = function(errorName, errorMessage){
@@ -1581,6 +1590,14 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
       <p class="dev-status">אפשר להחליף לצורכי בדיקה בלבד. לאחר ההחלפה יוצגו רכיבי הגרסה שנבחרה וההגדרה הקודמת תוסר מהמכשיר.</p>
       <div class="dev-grid"><select id="developerDeviceVersion" aria-label="בחירת גרסת מכשיר"><option value="windows">Windows</option><option value="android">Android</option><option value="ios">iOS</option><option value="macos-apple">macOS Apple Silicon</option><option value="macos-intel">macOS Intel</option><option value="linux">Linux</option></select><button type="button" class="btn btn-primary" id="developerSwitchDevice">החלף גרסת מכשיר</button></div>
       <p id="developerDeviceStatus" class="dev-status" style="margin:10px 0 0">גרסת המכשיר הנוכחית מזוהה אוטומטית.</p>
+    </div>
+    <div class="dev-card" id="siteMaintenanceCard">
+      <h3>🚧 כיבוי האתר למבקרים</h3>
+      <p class="dev-status">סגירת האתר מציגה למבקרים את הלוגו והסיבה. בעלים, מנהלים וחברי תמיכה מורשים ימשיכו לראות את האתר.</p>
+      <label for="siteMaintenanceReason" style="display:block;margin:12px 0 6px;font-size:13px;">סיבת ההודעה</label>
+      <textarea id="siteMaintenanceReason" rows="3" maxlength="500" placeholder="האתר סגור לתיקונים נחזור בקרוב" style="width:100%;box-sizing:border-box;resize:vertical;padding:10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--bg);color:var(--text);font:inherit;"></textarea>
+      <div class="dev-grid" style="margin-top:10px;"><button type="button" class="btn btn-primary" id="enableSiteMaintenance">🔒 כיבוי האתר למבקרים</button><button type="button" class="btn btn-ghost glass" id="disableSiteMaintenance">✅ פתיחת האתר</button></div>
+      <p id="siteMaintenanceStatus" class="dev-status" style="margin:10px 0 0" aria-live="polite">טוען מצב אתר...</p>
     </div>
   </section>
 
@@ -2610,7 +2627,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
   async function loadSavedPaymentChooser(itemName, price){
     const box=document.getElementById('savedPaymentMethodChooser'); const select=document.getElementById('savedPaymentMethodSelect'); const buy=document.getElementById('savedPaymentMethodBuyBtn'); const msg=document.getElementById('savedPaymentMethodBuyMessage');
     if(!box||!select||!buy||!window.__retzefProfile){if(box)box.style.display='none';return;}
-    try{const r=await fetch('/api/users',{credentials:'include',cache:'no-store'});const d=await r.json();const methods=Array.isArray(d.me?.savedPaymentMethods)?d.me.savedPaymentMethods:[];if(!methods.length){box.style.display='none';return;}box.style.display='block';select.innerHTML=methods.map(m=>`<option value="${retzefEscapeHtml(m.id)}">${retzefEscapeHtml(paymentMethodText(m))}</option>`).join('');buy.onclick=async()=>{buy.disabled=true;msg.textContent='מאשר את הרכישה...';try{const order=await fetch('/api/paypal/create-vault-order',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:itemName,price:Number(price),paymentMethodId:select.value})});const od=await order.json();if(!order.ok||!od.id)throw new Error(od.error||'vault_order_failed');const cap=await fetch('/api/paypal/capture-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderID:od.id})});const cd=await cap.json();if(!cap.ok||cd.status!=='COMPLETED')throw new Error('capture_failed');const id=await getRetzefPaymentId(od.id,itemName,price,methods.find(x=>x.id===select.value)?.type||'paypal');showRetzefPurchaseSuccess(id,itemName);msg.textContent='';}catch(e){console.error(e);msg.textContent='הרכישה באמצעות האמצעי השמור נכשלה. נסו תשלום רגיל.';}finally{buy.disabled=false;}};}catch(_){box.style.display='none';}
+    try{const r=await fetch('/api/users',{credentials:'include',cache:'no-store'});const d=await r.json();const methods=Array.isArray(d.me?.savedPaymentMethods)?d.me.savedPaymentMethods:[];if(!methods.length){box.style.display='none';return;}box.style.display='block';select.innerHTML=methods.map(m=>`<option value="${retzefEscapeHtml(m.id)}">${retzefEscapeHtml(paymentMethodText(m))}</option>`).join('');buy.onclick=async()=>{buy.disabled=true;msg.textContent='מאשר את הרכישה...';try{const order=await fetch('/api/paypal/create-vault-order',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:itemName,price:Number(price),paymentMethodId:select.value})});const od=await order.json();if(!order.ok||!od.id)throw new Error(od.error||'vault_order_failed');const cap=await fetch('/api/paypal/capture-order',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderID:od.id})});const cd=await cap.json();if(!cap.ok||cd.status!=='COMPLETED')throw new Error('capture_failed');const id=await getRetzefPaymentId(od.id,itemName,price,methods.find(x=>x.id===select.value)?.type||'paypal');showRetzefPurchaseSuccess(id,itemName);msg.textContent='';}catch(e){console.error(e);msg.textContent='הרכישה באמצעות האמצעי השמור נכשלה. נסו תשלום רגיל.';}finally{buy.disabled=false;}};}catch(_){box.style.display='none';}
   }
 
   function openPaypalModal(itemName, price){
@@ -2669,6 +2686,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
         onApprove: async function (data) {
           const res = await fetch(`${PAYPAL_API_BASE_URL}/api/paypal/capture-order`, {
             method: 'POST',
+            credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ orderID: data.orderID }),
           });
@@ -2718,6 +2736,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
           onApprove: async function (data) {
             const res = await fetch(`${PAYPAL_API_BASE_URL}/api/paypal/capture-order`, {
               method: 'POST',
+            credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ orderID: data.orderID }),
             });
@@ -2763,6 +2782,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
           onApprove: async function (data) {
             const res = await fetch(`${PAYPAL_API_BASE_URL}/api/paypal/capture-order`, {
               method: 'POST',
+            credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ orderID: data.orderID }),
             });
@@ -3538,9 +3558,10 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
   const write=s=>{try{localStorage.setItem(stateKey,JSON.stringify(s))}catch(_){} };
   const profileName=()=>String(window.__retzefProfile?.username||'').replace(/^@/,'').toLowerCase();
   const activeForCurrent=()=>{const s=read();return localStorage.getItem(key)==='1'&&s.username&&s.username===profileName();};
+  const canManageMaintenance=()=>{const p=window.__retzefProfile||{},name=profileName(),role=String(p.role||'').toLowerCase();return name==='ban.original'||name==='retzef_support'||name==='shirel'||['owner','admin','support','manager'].includes(role)||String(p.accountAccess?.scope||'').toLowerCase()==='owner';};
   const notify=message=>{const box=document.createElement('div');box.textContent=message;box.style.cssText='position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:3000;padding:13px 18px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-weight:800;box-shadow:0 12px 35px #0005;text-align:center';document.body.appendChild(box);setTimeout(()=>box.remove(),4200);};
   function refresh(){const s=read();const luck=document.getElementById('developerLuckStatus');if(luck)luck.textContent=s.luck?'🍀 מכפיל בדיקה פעיל: '+Number(s.luck).toLocaleString()+'×':'אין מכפיל בדיקה פעיל.';const coins=document.getElementById('developerCoinsStatus');if(coins)coins.textContent=s.coins!==undefined?'🪙 יתרת Custom Coins לבדיקה: '+Number(s.coins).toLocaleString():'אין יתרת בדיקה.';const beta=document.getElementById('developerBetaStatus');if(beta)beta.textContent=s.beta?'🧪 תצוגת בטא פעילה: '+s.beta:'מוצגת הגרסה הרגילה.';}
-  function show(){if(!activeForCurrent())return;button.style.display='inline-block';const account=document.getElementById('developerModeAccount');if(account)account.textContent='מצב מפתחים פעיל עבור @'+profileName()+' · הענקות מזל ומטבעות נשמרות בשרת; גרסאות בטא הן מקומיות.';refresh();}
+  function show(){if(!activeForCurrent()&&!canManageMaintenance())return;button.style.display='inline-block';const account=document.getElementById('developerModeAccount');if(account)account.textContent='מצב מפתחים פעיל עבור @'+profileName()+' · הענקות מזל ומטבעות נשמרות בשרת; גרסאות בטא הן מקומיות.';refresh();}
   avatar.addEventListener('click',()=>{if(!window.__retzefProfile){clicks=0;return;}clicks++;if(clicks===15&&!activeForCurrent()){localStorage.setItem(key,'1');write({username:profileName()});button.style.display='inline-block';notify('Developer mode activated');}});
   button.addEventListener('click',()=>{if(typeof window.activateTab==='function')window.activateTab('developerModePanel');});
   async function developerGrant(payload){const r=await fetch('/api/users',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({action:'developerGrant',...payload})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.error||'developer_grant_failed');return d;}
@@ -3552,6 +3573,52 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
   const updateDeviceStatus=async()=>{if(typeof window.retzefCurrentDevice!=='function')return;const current=await window.retzefCurrentDevice();if(deviceSelect&&window.retzefDeviceLabels?.[current])deviceSelect.value=current;if(deviceStatus)deviceStatus.textContent='גרסת המכשיר הפעילה: '+(window.retzefDeviceLabels?.[current]||current)+'.';};
   document.getElementById('developerSwitchDevice')?.addEventListener('click',()=>{if(typeof window.retzefSwitchDeviceVersion==='function')window.retzefSwitchDeviceVersion(deviceSelect?.value);});
   window.refreshDeveloperMode=show;if(activeForCurrent()){show();updateDeviceStatus();}window.addEventListener('load',updateDeviceStatus);
+})();
+</script>
+<script id="retzef-maintenance-client">
+(function(){
+  const overlay=document.getElementById('retzef-maintenance-overlay');
+  const reasonEl=document.getElementById('retzef-maintenance-reason');
+  const accountMessage=document.getElementById('retzef-maintenance-account-message');
+  const login=document.getElementById('retzef-maintenance-login');
+  const defaultReason='האתר סגור לתיקונים נחזור בקרוב';
+  const privileged=p=>{const name=String(p?.username||'').replace(/^@/,'').toLowerCase(),role=String(p?.role||'').toLowerCase();return name==='ban.original'||name==='retzef_support'||name==='shirel'||['owner','admin','support','manager'].includes(role)||String(p?.accountAccess?.scope||'').toLowerCase()==='owner';};
+  async function run(){
+    try{
+      const stateResponse=await fetch('/api/site-state?maintenance=1',{credentials:'include',cache:'no-store'});
+      const stateData=await stateResponse.json().catch(()=>({}));
+      const state=stateData.maintenance||{};
+      if(state.closed!==true||!overlay)return;
+      if(reasonEl)reasonEl.textContent=String(state.reason||defaultReason);
+      let profile=null;
+      try{const profileResponse=await fetch('/api/profile?maintenance=1',{credentials:'include',cache:'no-store'});if(profileResponse.ok){const profileData=await profileResponse.json().catch(()=>({}));profile=profileData.profile||null;window.__retzefProfile=profile;}}catch(_){}
+      if(privileged(profile)){if(typeof window.refreshDeveloperMode==='function')window.refreshDeveloperMode();return;}
+      if(accountMessage&&profile)accountMessage.hidden=false;
+      if(login&&!profile){login.hidden=false;login.onclick=()=>{if(typeof window.startTikTokLogin==='function')window.startTikTokLogin(false);else document.getElementById('tiktokLoginBtn')?.click();};}
+      if(overlay){overlay.hidden=false;overlay.style.display='flex';}
+    }catch(_){}
+  }
+  async function updateMaintenance(closed){
+    const reasonInput=document.getElementById('siteMaintenanceReason');
+    const status=document.getElementById('siteMaintenanceStatus');
+    if(status)status.textContent='שומר...';
+    try{
+      const response=await fetch('/api/site-state',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({closed,reason:String(reasonInput?.value||defaultReason).trim()||defaultReason})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||'maintenance_update_failed');
+      if(reasonInput)reasonInput.value=data.maintenance?.reason||defaultReason;
+      if(status)status.textContent=closed?'🔒 האתר סגור כעת למבקרים.':'✅ האתר פתוח למבקרים.';
+    }catch(error){if(status)status.textContent=error.message==='maintenance_owner_or_manager_only'?'❌ רק בעלים, מנהלים או תמיכה מורשים לשנות את המצב.':'❌ שמירת מצב האתר נכשלה.';}
+  }
+  async function loadMaintenanceControl(){
+    const input=document.getElementById('siteMaintenanceReason'),status=document.getElementById('siteMaintenanceStatus');
+    if(!input||!status)return;
+    try{const response=await fetch('/api/site-state?maintenance=1',{credentials:'include',cache:'no-store'});const data=await response.json().catch(()=>({}));const state=data.maintenance||{};input.value=state.reason||defaultReason;status.textContent=state.closed?'🔒 האתר סגור כעת למבקרים.':'✅ האתר פתוח למבקרים.';}catch(_){status.textContent='לא ניתן לטעון את מצב האתר.';}
+    document.getElementById('enableSiteMaintenance')?.addEventListener('click',()=>updateMaintenance(true));
+    document.getElementById('disableSiteMaintenance')?.addEventListener('click',()=>updateMaintenance(false));
+  }
+  document.addEventListener('DOMContentLoaded',loadMaintenanceControl);
+  run();
 })();
 </script>
 

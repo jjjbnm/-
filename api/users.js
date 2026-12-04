@@ -1,5 +1,6 @@
 const PREFIX = 'retzef:profile:';
 const { sendTo } = require('../lib/push');
+const { addActivity } = require('../lib/activity');
 function cookie(req, name) { const raw = req.headers.cookie || ''; const hit = raw.split(';').map(x => x.trim()).find(x => x.startsWith(name + '=')); return hit ? decodeURIComponent(hit.slice(name.length + 1)) : ''; }
 function body(req) { if (!req.body) return {}; if (typeof req.body === 'object') return req.body; try { return JSON.parse(req.body); } catch (_) { return {}; } }
 function cfg() { return { url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL, token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN }; }
@@ -155,8 +156,9 @@ module.exports = async (req, res) => {
       // Keep the selected account in the current account list so it remains available after reload.
       if (!saved.some(item => String(item?.username || '').toLowerCase() === target)) {
         mine.savedAccounts = [{ username: target, displayName: targetProfile.displayName || target, avatarUrl: targetProfile.avatarUrl || '', role: targetProfile.role || 'member' }, ...saved].slice(0, 10);
-        await redis('set', `${PREFIX}${me}`, JSON.stringify(mine));
       }
+      addActivity(mine, 'account_switch', { accountUsername: target });
+      await redis('set', `${PREFIX}${me}`, JSON.stringify(mine));
       res.setHeader('Set-Cookie', [`retzef_profile_id=${encodeURIComponent(target)}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`, 'retzef_access_scope=; Path=/; Max-Age=0; SameSite=Lax; Secure']);
       return res.status(200).json({ switched: true, profile: { ...publicUser(targetProfile), wallet: walletOf(targetProfile) } });
     }
@@ -256,6 +258,7 @@ module.exports = async (req, res) => {
       const paymentId = `${paymentPrefix}-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
       const payment = { id: paymentId, name, method, amount: Number(amount.toFixed(2)), currency: 'ILS', providerOrderId, createdAt: new Date().toISOString() };
       mine.paymentHistory = [payment, ...history].slice(0, 50);
+      addActivity(mine, 'purchase', { name, method });
       const paidLuckMultiplier = luckMultiplierFromItem(name);
       if (paidLuckMultiplier) addLuck(mine, paidLuckMultiplier, 5 * 60 * 1000);
       await redis('set', `${PREFIX}${me}`, JSON.stringify(mine));
@@ -403,6 +406,7 @@ module.exports = async (req, res) => {
         mine.subscription = subscription; mine.subscriptionName = subscription;
         mine.subscriptionExpiresAt = Date.now() + durationMs; mine.subscriptionSource = 'coins';
       }
+      addActivity(mine, 'purchase', { name: subscription || reason, method: 'coins' });
       mine.paymentHistory = [{ id: paymentId, name: subscription || reason, method: 'coins', amount, currency: 'RETZEF_COINS', valueShekels: (amount / 10).toFixed(2), createdAt: now }, ...(Array.isArray(mine.paymentHistory) ? mine.paymentHistory : [])].slice(0, 50);
       await redis('set', `${PREFIX}${me}`, JSON.stringify(mine));
       return res.status(200).json({ wallet, paymentId, subscription, subscriptionName: mine.subscriptionName || '', subscriptionExpiresAt: mine.subscriptionExpiresAt || null });

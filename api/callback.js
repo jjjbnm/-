@@ -1,4 +1,5 @@
 // TikTok OAuth callback for Vercel: api/callback.js
+const { addActivity } = require('../lib/activity');
 const ROLES = {
   'ban.original': 'owner',
   'הבאן המקורי': 'owner',
@@ -46,7 +47,7 @@ async function handleDiscordCallback(req,res,query){
     const discord={id:String(user.id),username:String(user.username||''),globalName:String(user.global_name||''),avatar:user.avatar?`https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`:'',connectedAt:new Date().toISOString(),publicVisible:false};
     const url=process.env.KV_REST_API_URL||process.env.UPSTASH_REDIS_REST_URL,tokenKey=process.env.KV_REST_API_TOKEN||process.env.UPSTASH_REDIS_REST_TOKEN; if(!url||!tokenKey)throw new Error('storage_not_configured');
     const set=async(key,value)=>{const r=await fetch(`${url}/set/${encodeURIComponent(key)}/${encodeURIComponent(JSON.stringify(value))}`,{method:'POST',headers:{Authorization:`Bearer ${tokenKey}`}});if(!r.ok)throw new Error('storage_error');};
-    const linkedUsername=String(state.username||cookies.retzef_profile_id||'').replace(/^@/,'').trim().toLowerCase(); await set(`retzef:discord:${user.id}`,{...discord,retzefUsername:linkedUsername}); if(linkedUsername&&/^[a-z0-9._-]{2,128}$/.test(linkedUsername)){const linked=await getProfile(linkedUsername);if(linked){linked.discord=discord;await saveProfile(linkedUsername,linked);}}
+    const linkedUsername=String(state.username||cookies.retzef_profile_id||'').replace(/^@/,'').trim().toLowerCase(); await set(`retzef:discord:${user.id}`,{...discord,retzefUsername:linkedUsername}); if(linkedUsername&&/^[a-z0-9._-]{2,128}$/.test(linkedUsername)){const linked=await getProfile(linkedUsername);if(linked){linked.discord=discord;addActivity(linked,'discord_added');await saveProfile(linkedUsername,linked);}}
     res.setHeader('Set-Cookie',[`retzef_discord_id=${encodeURIComponent(user.id)}; Path=/; Max-Age=31536000; Secure; SameSite=Lax`,`retzef_discord_oauth_state=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`]); return res.redirect(302,`${returnTo}/?discord_connected=1`);
   }catch(e){console.error('Discord OAuth error:',e.message);return fail('server_error');}
 }
@@ -121,7 +122,9 @@ module.exports = async (req, res) => {
       account_added: addAccountFlow ? '1' : '0',
     });
     try {
-      await saveProfile(username, { ...(existingProfile || {}), username, displayName, avatarUrl: profileAvatar, role: existingProfile?.role || resolveRole(username), tiktokOpenId: user.open_id || existingProfile?.tiktokOpenId || '', tiktokUnionId: user.union_id || existingProfile?.tiktokUnionId || '', age: Number(joinRequest?.age || existingProfile?.age || 0), accountCountry, loginCountry, banned: false, banReason: '' });
+      const nextProfile = { ...(existingProfile || {}), username, displayName, avatarUrl: profileAvatar, role: existingProfile?.role || resolveRole(username), tiktokOpenId: user.open_id || existingProfile?.tiktokOpenId || '', tiktokUnionId: user.union_id || existingProfile?.tiktokUnionId || '', age: Number(joinRequest?.age || existingProfile?.age || 0), accountCountry, loginCountry, banned: false, banReason: '' };
+      if (!existingProfile) addActivity(nextProfile, 'account_created');
+      await saveProfile(username, nextProfile);
       await saveTikTokIndex(user.open_id, username);
       if (oldUsername && String(oldUsername).toLowerCase() !== username.toLowerCase()) await deleteProfile(oldUsername);
     } catch (storageError) {

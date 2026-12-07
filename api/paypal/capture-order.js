@@ -1,10 +1,10 @@
 const PAYPAL_API_BASE = process.env.PAYPAL_API_BASE || 'https://api-m.sandbox.paypal.com';
 const PROFILE_PREFIX = 'retzef:profile:';
 const COIN_PACKAGES = Object.freeze({
-  'מטבע אחד': { coins: 1, price: 0.05 },
-  '10 מטבעות': { coins: 10, price: 0.50 },
-  '100 מטבעות': { coins: 100, price: 5.00 },
-  '1,000 מטבעות': { coins: 1000, price: 50.00 },
+  'מטבע אחד': { coins: 1, price: 0.01 },
+  '10 מטבעות': { coins: 10, price: 0.06 },
+  '100 מטבעות': { coins: 100, price: 0.58 },
+  '1,000 מטבעות': { coins: 1000, price: 5.75 },
 });
 
 function cookie(req, name) {

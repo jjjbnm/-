@@ -3603,7 +3603,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
       if(reasonEl)reasonEl.textContent=String(state.reason||defaultReason);
       let profile=null;
       try{const profileResponse=await fetch('/api/profile?maintenance=1',{credentials:'include',cache:'no-store'});if(profileResponse.ok){const profileData=await profileResponse.json().catch(()=>({}));profile=profileData.profile||null;window.__retzefProfile=profile;}}catch(_){}
-      if(privileged(profile)){if(typeof window.refreshDeveloperMode==='function')window.refreshDeveloperMode();return;}
+      if(privileged(profile)){if(overlay){overlay.hidden=true;overlay.style.display='none';}if(typeof window.refreshDeveloperMode==='function')window.refreshDeveloperMode();return;}
       if(accountMessage&&profile)accountMessage.hidden=false;
       if(login&&!profile){login.hidden=false;login.onclick=()=>{if(typeof window.startTikTokLogin==='function')window.startTikTokLogin(false);else document.getElementById('tiktokLoginBtn')?.click();};}
       if(overlay){overlay.hidden=false;overlay.style.display='flex';}

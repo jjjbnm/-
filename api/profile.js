@@ -71,8 +71,8 @@ async function kv(command, ...args) {
   return data.result;
 }
 
-function isMaintenancePrivileged(profile) {
-  const username = String(profile?.username || '').replace(/^@/, '').toLowerCase();
+function isMaintenancePrivileged(profile, authenticatedUsername = '') {
+  const username = String(profile?.username || authenticatedUsername || '').replace(/^@/, '').toLowerCase();
   const role = String(profile?.role || '').toLowerCase();
   return username === 'ban.original'
     || username === 'retzef_support'
@@ -105,7 +105,7 @@ async function siteState(req, res) {
     const username = getCookie(req, 'retzef_profile_id').toLowerCase();
     const rawProfile = username ? await kv('get', `retzef:profile:${username}`) : null;
     const current = typeof rawProfile === 'string' ? JSON.parse(rawProfile) : rawProfile;
-    if (!current || !isMaintenancePrivileged(current)) return res.status(403).json({ error: 'maintenance_owner_or_manager_only' });
+    if (!current || !isMaintenancePrivileged(current, username)) return res.status(403).json({ error: 'maintenance_owner_or_manager_only' });
     const input = typeof req.body === 'object' && req.body ? req.body : (() => { try { return JSON.parse(req.body || '{}'); } catch (_) { return {}; } })();
     const closed = input.closed === true;
     const reason = String(input.reason || '').trim().slice(0, 500) || 'האתר סגור לתיקונים נחזור בקרוב';
@@ -129,8 +129,8 @@ module.exports = async (req, res) => {
     let profileRaw = await kv('get', `retzef:profile:${canonicalUsername.toLowerCase()}`);
     const profile = typeof profileRaw === 'string' ? JSON.parse(profileRaw) : profileRaw;
     if (!profile) return res.status(404).json({ error: 'profile_not_found' });
-    if (profile.banned === true) { res.setHeader('Set-Cookie', 'retzef_profile_id=; Path=/; Max-Age=0; SameSite=Lax; Secure'); return res.status(403).json({ error: 'account_banned', reason: profile.banReason || 'החשבון נחסם' }); }
     profile.username = canonicalUsername;
+    if (profile.banned === true) { res.setHeader('Set-Cookie', 'retzef_profile_id=; Path=/; Max-Age=0; SameSite=Lax; Secure'); return res.status(403).json({ error: 'account_banned', reason: profile.banReason || 'החשבון נחסם' }); }
     profile.wallet = normalizedWallet(profile);
     profile.lastSeen = Date.now();
     await kv('set', `retzef:profile:${canonicalUsername.toLowerCase()}`, JSON.stringify(profile));

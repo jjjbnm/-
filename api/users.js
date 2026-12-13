@@ -264,6 +264,29 @@ module.exports = async (req, res) => {
       await redis('set', `${PREFIX}${me}`, JSON.stringify(mine));
       return res.status(201).json({ paymentId, payment, savedToAccount: true });
     }
+    if (action === 'freePurchase') {
+      const name = String(input.name || '').trim().slice(0, 160);
+      if (!name) return res.status(400).json({ error: 'invalid_product' });
+      const now = new Date().toISOString();
+      const coinPackages = { 'מטבע אחד': 1, '10 מטבעות': 10, '100 מטבעות': 100, '1,000 מטבעות': 1000 };
+      const coinMatch = name.replace(/,/g, '').match(/(\d+)\s*מטבע/);
+      const wallet = walletOf(mine);
+      const coins = coinPackages[name] || (coinMatch ? Number(coinMatch[1]) : 0);
+      if (coins) { wallet.balance += coins; wallet.transactions.unshift({ type: 'free_grant', amount: coins, reason: name, createdAt: now }); mine.wallet = wallet; }
+      const multiplier = luckMultiplierFromItem(name);
+      if (multiplier) addLuck(mine, multiplier, 5 * 60 * 1000);
+      let subscription = null;
+      if (/^רצף פלוס/.test(name)) {
+        const durationMs = /שנה/.test(name) ? 365*86400000 : /חודש/.test(name) ? 30*86400000 : /שבוע/.test(name) ? 7*86400000 : /3 ימים|יום/.test(name) ? 3*86400000 : 30*86400000;
+        subscription = name.replace(/\s*\(מתחדש\)/, '').trim();
+        mine.subscription = subscription; mine.subscriptionName = subscription; mine.subscriptionExpiresAt = Date.now() + durationMs; mine.subscriptionSource = 'free_year_end';
+      }
+      const paymentId = `free-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+      mine.paymentHistory = [{ id: paymentId, name: subscription || name, method: 'free', amount: 0, currency: 'FREE', providerOrderId: paymentId, createdAt: now }, ...(Array.isArray(mine.paymentHistory) ? mine.paymentHistory : [])].slice(0, 50);
+      addActivity(mine, 'purchase', { name: subscription || name, method: 'free' });
+      await redis('set', `${PREFIX}${me}`, JSON.stringify(mine));
+      return res.status(200).json({ free: true, paymentId, wallet: walletOf(mine), luckMultipliers: activeLuckOf(mine), subscription, subscriptionName: mine.subscriptionName || '', subscriptionExpiresAt: mine.subscriptionExpiresAt || null });
+    }
     if (action === 'privacy') {
       mine.privacy = { statusVisible: input.statusVisible !== false, subscriptionVisible: input.subscriptionVisible === true };
       await redis('set', `${PREFIX}${me}`, JSON.stringify(mine)); return res.status(200).json({ privacy: mine.privacy });

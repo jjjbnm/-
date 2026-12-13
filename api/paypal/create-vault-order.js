@@ -7,6 +7,7 @@ async function getAccessToken() { const auth = Buffer.from(`${process.env.PAYPAL
 module.exports = async (req,res)=>{
   res.setHeader('Cache-Control','no-store'); res.setHeader('Access-Control-Allow-Origin','*'); res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS'); res.setHeader('Access-Control-Allow-Headers','Content-Type');
   if(req.method==='OPTIONS')return res.status(200).end(); if(req.method!=='POST')return res.status(405).json({error:'method_not_allowed'});
+  if(req.method==='POST')return res.status(410).json({error:'free_mode',message:'כל המוצרים בחינם — אין צורך בתשלום.'});
   try{
     const me=cookie(req,'retzef_profile_id').toLowerCase(); if(!me)return res.status(401).json({error:'tiktok_login_required'});
     const body=typeof req.body==='object'?req.body:JSON.parse(req.body||'{}'); const item=String(body.item||'').trim().slice(0,160); const amount=Number(body.price); const methodId=String(body.paymentMethodId||'').trim();

@@ -590,6 +590,10 @@ function updateWalletUI(wallet){const raw=wallet&&wallet.balance;const value=(Nu
   html[data-wallpaper="christmas"] body:before{content:"❄️   🎄   ❄️   🎁   ❄️";position:fixed;inset:0;z-index:-1;display:flex;align-items:center;justify-content:center;color:rgba(186,230,253,.22);font-size:clamp(34px,8vw,84px);letter-spacing:18px;line-height:2.4;text-align:center;pointer-events:none;transform:rotate(-12deg) scale(1.3)}
   html[data-wallpaper="christmas"] body:after{content:"חג המולד";position:fixed;right:18px;bottom:14px;z-index:0;color:rgba(255,255,255,.12);font-size:clamp(42px,10vw,110px);font-weight:900;pointer-events:none}
   html[data-wallpaper="christmas"] .glass,html[data-wallpaper="christmas"] .settings-card{background:rgba(8,25,42,.78);border-color:rgba(56,189,248,.28)}
+  .season3-beta-banner{display:none;position:relative;overflow:hidden;margin:18px auto 24px;padding:26px 20px;max-width:760px;border:2px solid #a78bfa;border-radius:26px;text-align:center;color:#f8fafc;background:radial-gradient(circle at 18% 15%,rgba(125,211,252,.42),transparent 27%),radial-gradient(circle at 84% 82%,rgba(167,139,250,.38),transparent 32%),linear-gradient(135deg,#172554,#312e81 52%,#164e63);box-shadow:0 20px 55px rgba(30,41,90,.45)}
+  .season3-beta-banner:before,.season3-beta-banner:after{content:'✦';position:absolute;font-size:72px;opacity:.35}.season3-beta-banner:before{right:22px;top:8px}.season3-beta-banner:after{left:24px;bottom:2px}.season3-beta-banner h2,.season3-beta-banner div,.season3-beta-banner strong{position:relative;z-index:1}.season3-beta-banner h2{margin:0;color:#fff;font-size:clamp(28px,6vw,48px);font-weight:900}.season3-beta-subtitle{margin:7px 0 16px;color:#dbeafe;font-weight:800}.season3-beta-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.season3-beta-chips span{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:800}.season3-beta-banner strong{display:inline-block;padding:8px 14px;border-radius:999px;background:#7c3aed;color:#fff;font-size:13px}
+  html[data-beta-display="1"] .christmas-banner{display:none}html[data-beta-display="1"] .season3-beta-banner{display:block}html[data-beta-display="1"] body{background:radial-gradient(circle at 16% 12%,rgba(125,211,252,.22),transparent 24%),radial-gradient(circle at 82% 78%,rgba(167,139,250,.2),transparent 28%),linear-gradient(135deg,#020617,#172554 52%,#083344)}
+  html[data-beta-display="1"] .release-card.beta-season-notes{display:block}
 
   html[data-wallpaper="vice-city"]{--text:#fff;--muted:#f0d7e7;--bg2:#211629;--glass:rgba(16,12,29,.78);--glass-border:rgba(255,105,180,.34)}
   html[data-wallpaper="vice-city"] body{background-color:#090b1c;background-image:linear-gradient(180deg,rgba(7,8,23,.38),rgba(7,8,23,.72)),url('/assets/vice-city-inspired-wallpaper.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
@@ -1008,6 +1012,12 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
       <div class="christmas-banner-discounts"><span>הנחת סוף שנה</span><span>כל המוצרים בחינם</span></div>
       <div class="christmas-banner-total">100% הנחה בסך הכול</div>
     </div>
+    <div class="season3-beta-banner" role="status" aria-label="עונה 3 בתצוגת בטא">
+      <h2>❄️ עונה 3 הגיעה לרצף</h2>
+      <div class="season3-beta-subtitle">שנה חדשה · ינואר–פברואר</div>
+      <div class="season3-beta-chips"><span>מחירון מקורי</span><span>באנר חדש</span><span>סאונד חורפי חדש</span></div>
+      <strong>תצוגת בטא בלבד</strong>
+    </div>
 <div class="shop-grid" style="margin-bottom:20px;">
       <div class="shop-item glass tab-jump" data-target="status" style="cursor:pointer;">
         <span class="name">🟢 סטטוס</span>
@@ -1272,14 +1282,14 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
 
         </ul>
         <div class="price-tiers">
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס (חודש)" data-price="0"><span>חודש</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (חודש) (מתחדש)" data-plan="retzef_plus_month" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס (שנה)" data-price="0"><span>שנה</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (שנה) (מתחדש)" data-plan="retzef_plus_year" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס (שבוע)" data-price="0"><span>שבוע</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (שבוע) (מתחדש)" data-plan="retzef_plus_week" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס (3 ימים)" data-price="0"><span>3 ימים</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (3 ימים) (מתחדש)" data-plan="retzef_plus_day" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס (חודש)" data-price="12.45"><span>חודש</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (חודש) (מתחדש)" data-plan="retzef_plus_month" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס (שנה)" data-price="18"><span>שנה</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (שנה) (מתחדש)" data-plan="retzef_plus_year" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס (שבוע)" data-price="4.95"><span>שבוע</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (שבוע) (מתחדש)" data-plan="retzef_plus_week" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס (3 ימים)" data-price="2.95"><span>3 ימים</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס (3 ימים) (מתחדש)" data-plan="retzef_plus_day" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
           <div class="tier"><span>יום</span><span>חינם (באישור בלבד)</span></div>
         </div>
-        <button type="button" class="buy-btn" data-item="רצף פלוס (חודש)" data-price="0" style="margin-top:14px;">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="רצף פלוס (חודש)" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="רצף פלוס (חודש)" data-price="12.45" style="margin-top:14px;">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="רצף פלוס (חודש)" data-price="12.45" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
 
       <div class="plan glass highlight">
@@ -1294,14 +1304,14 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
 
         </ul>
         <div class="price-tiers">
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (חודש)" data-price="0"><span>חודש</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (חודש) (מתחדש)" data-plan="retzef_premium_month" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (שנה)" data-price="0"><span>שנה</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (שנה) (מתחדש)" data-plan="retzef_premium_year" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (שבוע)" data-price="0"><span>שבוע</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (שבוע) (מתחדש)" data-plan="retzef_premium_week" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
-          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (3 ימים)" data-price="0"><span>3 ימים</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (3 ימים) (מתחדש)" data-plan="retzef_premium_day" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (חודש)" data-price="18"><span>חודש</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (חודש) (מתחדש)" data-plan="retzef_premium_month" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (שנה)" data-price="20"><span>שנה</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (שנה) (מתחדש)" data-plan="retzef_premium_year" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (שבוע)" data-price="9.95"><span>שבוע</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (שבוע) (מתחדש)" data-plan="retzef_premium_week" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
+          <button type="button" class="tier buy-tier" data-item="רצף פלוס פרימיום (3 ימים)" data-price="5.95"><span>3 ימים</span><span>חינם</span></button><button type="button" class="subscribe-btn" data-item="רצף פלוס פרימיום (3 ימים) (מתחדש)" data-plan="retzef_premium_day" style="width:100%; font-size:11px; padding:6px; margin-top:4px; grid-column:1/-1;">🔁 הרשמה כמנוי</button>
           <div class="tier"><span>10 שעות</span><span>חינם (באישור בלבד)</span></div>
         </div>
-        <button type="button" class="buy-btn" data-item="רצף פלוס פרימיום (חודש)" data-price="0" style="margin-top:14px;">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="רצף פלוס פרימיום (חודש)" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="רצף פלוס פרימיום (חודש)" data-price="18" style="margin-top:14px;">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="רצף פלוס פרימיום (חודש)" data-price="18" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
 
       <div class="plan glass">
@@ -1379,61 +1389,61 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
           <span class="name">🍀 מזל 2×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 80% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 2×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 2×" data-price="4.00">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 4×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 60% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 4×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 4×" data-price="6.00">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 8×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 40% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 8×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 8×" data-price="10">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 12×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 35% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 12×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 12×" data-price="20">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 15×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 23% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 15×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 15×" data-price="23">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 20×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 11% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 20×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 20×" data-price="39">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 40×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 3% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 40×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 40×" data-price="76">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 100×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 1% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 100×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 100×" data-price="150">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 1,000×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 0.1% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 1,000×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 1,000×" data-price="700">🛒 קנה</button>
         </div>
         <div class="shop-item glass" data-category="luck" style="padding:14px;">
           <span class="name">🍀 מזל 999,999,999,999,999×</span>
           <span class="price"><strong>חינם</strong></span>
           <span class="note">סיכוי מזל: 0.00000000000000000000990000000000000001% · 5 דקות</span>
-          <button type="button" class="buy-btn" data-item="מזל 999,999,999,999,999×" data-price="0">🛒 קנה</button>
+          <button type="button" class="buy-btn" data-item="מזל 999,999,999,999,999×" data-price="1572">🛒 קנה</button>
         </div>
       </div>
       <p style="font-size:12px;color:var(--muted);margin:12px 0 0;">מכפיל שכבר פעיל לא מתקבל שוב בהגרלה באותו סבב. קנייה נוספת של אותו מכפיל מאריכה את הטיימר ב־5 דקות.</p>
@@ -1457,47 +1467,47 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
         <span class="name">🪙 מטבע אחד</span>
         <span class="price"><strong>חינם</strong></span>
         <span class="note">מחיר לפי המבצע העונתי הפעיל</span>
-        <button type="button" class="buy-btn" data-item="מטבע אחד" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="מטבע אחד" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="מטבע אחד" data-price="0.05">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="מטבע אחד" data-price="0.05" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="coins">
         <span class="name">🪙 10 מטבעות</span>
         <span class="price"><strong>חינם</strong></span>
         <span class="note">מחיר לפי המבצע העונתי הפעיל</span>
-        <button type="button" class="buy-btn" data-item="10 מטבעות" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="10 מטבעות" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="10 מטבעות" data-price="0.50">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="10 מטבעות" data-price="0.50" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="coins">
         <span class="name">🪙 100 מטבעות</span>
         <span class="price"><strong>חינם</strong></span>
         <span class="note">מחיר לפי המבצע העונתי הפעיל</span>
-        <button type="button" class="buy-btn" data-item="100 מטבעות" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="100 מטבעות" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="100 מטבעות" data-price="5">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="100 מטבעות" data-price="5" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="coins">
         <span class="name">🪙 1,000 מטבעות</span>
         <span class="price"><strong>חינם</strong></span>
         <span class="note">מחיר לפי המבצע העונתי הפעיל</span>
-        <button type="button" class="buy-btn" data-item="1,000 מטבעות" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="1,000 מטבעות" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="1,000 מטבעות" data-price="50">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="1,000 מטבעות" data-price="50" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="badges">
         <span class="name">🏷️ תג תורם</span>
         <span class="price">חינם</span>
-        <button type="button" class="buy-btn" data-item="תג תורם" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="תג תורם" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="תג תורם" data-price="1">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="תג תורם" data-price="1" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="badges">
         <span class="name">💎 תג עשיר</span>
         <span class="price">חינם</span>
-        <button type="button" class="buy-btn" data-item="תג עשיר" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="תג עשיר" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="תג עשיר" data-price="10">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="תג עשיר" data-price="10" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="other">
         <span class="name">📢 לקבל ערעור</span>
         <span class="price">חינם</span>
-        <button type="button" class="buy-btn" data-item="לקבל ערעור" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="לקבל ערעור" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="לקבל ערעור" data-price="5">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="לקבל ערעור" data-price="5" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="badges">
         <span class="name">🛡️ תג מנהל</span>
@@ -1508,33 +1518,33 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
         <span class="name">✏️ שינוי שם/תמונת קבוצה</span>
         <span class="price">חינם</span>
         <span class="note">חד פעמי</span>
-        <button type="button" class="buy-btn" data-item="שינוי שם/תמונת קבוצה" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="שינוי שם/תמונת קבוצה" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="שינוי שם/תמונת קבוצה" data-price="10">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="שינוי שם/תמונת קבוצה" data-price="10" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="other">
         <span class="name">🗑️ מחיקת הקבוצה</span>
         <span class="price">חינם</span>
-        <button type="button" class="buy-btn" data-item="מחיקת הקבוצה" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="מחיקת הקבוצה" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="מחיקת הקבוצה" data-price="1000">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="מחיקת הקבוצה" data-price="1000" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="other">
         <span class="name">👢 הקיק אנשים</span>
         <span class="price">חינם</span>
-        <button type="button" class="buy-btn" data-item="הקיק אנשים" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="הקיק אנשים" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="הקיק אנשים" data-price="500">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="הקיק אנשים" data-price="500" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="other">
         <span class="name">👑 להיות בעלים חדש</span>
         <span class="price">חינם</span>
-        <button type="button" class="buy-btn" data-item="להיות בעלים חדש" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="להיות בעלים חדש" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="להיות בעלים חדש" data-price="700">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="להיות בעלים חדש" data-price="700" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
       <div class="shop-item glass" data-category="other">
         <span class="name">🎲 להיות מנהל בלי ניסיון</span>
         <span class="price">חינם</span>
         <span class="note warn">⚠️ יכול לגרום לחסימה</span>
-        <button type="button" class="buy-btn" data-item="להיות מנהל בלי ניסיון" data-price="0">🛒 קנה</button>
-        <button type="button" class="add-to-cart-btn" data-item="להיות מנהל בלי ניסיון" data-price="0" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
+        <button type="button" class="buy-btn" data-item="להיות מנהל בלי ניסיון" data-price="50">🛒 קנה</button>
+        <button type="button" class="add-to-cart-btn" data-item="להיות מנהל בלי ניסיון" data-price="50" style="margin-top:6px; width:100%; justify-content:center; font-size:12.5px; padding:8px;">➕ הוסף לעגלה</button>
       </div>
     </div>
 
@@ -1784,6 +1794,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
       <div class="release-banner-bottom"><a class="url release-version-link" href="/updates/v2.2.8/">/updates/v2.2.8/</a><span>7 בנובמבר 2026</span></div>
       </div>
       <div class="release-grid">
+        <article class="release-card beta-season-notes" style="display:none;grid-column:1/-1;border-color:rgba(167,139,250,.45);background:linear-gradient(135deg,rgba(49,46,129,.7),rgba(8,47,73,.7));"><h4 style="color:#c4b5fd;">❄️ עונה 3 · ינואר–פברואר · תצוגת בטא</h4><ul><li>הופעלה עונה 3 לשנה החדשה, לתקופת ינואר–פברואר, בתצוגת בטא בלבד.</li><li>הוחזר המחירון המקורי של החנות והמנויים בבטא; האתר הרגיל נשאר במבצע החינמי הקיים.</li><li>נוסף באנר עונתי חדש עם עיצוב חורפי לתצוגת הבטא.</li><li>נוסף סאונד רקע חדש לעונה 3 בקובץ <code>season3-background.mp3</code>; הסאונד הקיים נשמר מחוץ לבטא.</li></ul></article>
         <article class="release-card new"><h4>✅ מה חדש</h4><ul><li>נוסף תרגום מלא לאנגלית לכל ממשק האתר, כולל כותרות, ניווט, תוכן מפורט ואודות וגרסה.</li><li>נוסף קישור ישיר לעמוד הגרסה הפעילה.</li><li>שופרה מערכת השפה כך שהיא מתרגמת גם טקסטים דינמיים, טפסים, placeholders ותוויות.</li></ul></article>
         <article class="release-card fixed"><h4>🛠️ תוקן</h4><ul><li>תוקנה בעיית תרגום שבה חלק מהתוכן המפורט נשאר בעברית לאחר מעבר לאנגלית.</li><li>תוקן תרגום אזור אודות וגרסה, כולל „מה חדש” ו„תוקן”.</li><li>תוקנו תרגומי placeholders, תוויות וטקסטים בחלונות הפעולה.</li></ul></article>
       </div>
@@ -2587,11 +2598,28 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
   const CHRISTMAS_SEASON_FACTOR = 0;
   const seasonPrice = () => 0;
   const formatPrice = () => 'חינם';
-  function applyChristmasSeasonPrices(){
+  function restoreOriginalPrices(){
     document.querySelectorAll('.buy-btn, .buy-tier, .add-to-cart-btn').forEach(button => {
-      const base = Number(button.dataset.basePrice || button.dataset.price);
+      const rawBase = button.dataset.basePrice || button.dataset.price;
+      const base = Number(rawBase);
       if (!Number.isFinite(base) || base <= 0) return;
-      button.dataset.basePrice = String(base);
+      button.dataset.basePrice = String(rawBase);
+      button.dataset.price = String(rawBase);
+      const tierPrice = button.matches('.buy-tier') ? button.querySelector('span:last-child') : null;
+      if (tierPrice) tierPrice.textContent = '₪' + rawBase;
+      const cardPrice = button.closest('.shop-item')?.querySelector('.price');
+      if (cardPrice) { cardPrice.textContent = '₪' + rawBase; cardPrice.classList.remove('free'); }
+      if (button.matches('.buy-btn')) button.textContent = button.dataset.originalText || '🛒 קנה';
+    });
+  }
+  function applyChristmasSeasonPrices(){
+    if (document.documentElement.dataset.betaDisplay === '1') { restoreOriginalPrices(); return; }
+    document.querySelectorAll('.buy-btn, .buy-tier, .add-to-cart-btn').forEach(button => {
+      const rawBase = button.dataset.basePrice || button.dataset.price;
+      const base = Number(rawBase);
+      if (!Number.isFinite(base) || base <= 0) return;
+      button.dataset.basePrice = String(rawBase);
+      if (!button.dataset.originalText) button.dataset.originalText = button.textContent;
       button.dataset.price = String(seasonPrice(base));
       const tierPrice = button.matches('.buy-tier') ? button.querySelector('span:last-child') : null;
       if (tierPrice) tierPrice.textContent = formatPrice(base);
@@ -2600,6 +2628,8 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
       if (button.matches('.buy-btn')) button.textContent = '🎁 קבל בחינם';
     });
   }
+  window.restoreOriginalPrices=restoreOriginalPrices;
+  window.applyChristmasSeasonPrices=applyChristmasSeasonPrices;
   applyChristmasSeasonPrices();
 
   const paypalModal = document.getElementById('paypalModal');
@@ -3558,7 +3588,17 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
   }
   function sync(){
     var state=readBetaState(),beta=typeof state.beta==='string'&&state.beta.trim()?state.beta.trim():'';
-    if(beta)document.documentElement.setAttribute('data-beta-display','1');else document.documentElement.removeAttribute('data-beta-display');
+    if(beta){
+      document.documentElement.setAttribute('data-beta-display','1');
+      window.restoreOriginalPrices?.();
+      var music=document.getElementById('retzefBackgroundMusic'),source=music?.querySelector('source');
+      if(source && source.getAttribute('src')!=='/audio/season3-background.mp3'){source.setAttribute('src','/audio/season3-background.mp3');if(music){music.load();var play=music.play();if(play&&typeof play.catch==='function')play.catch(()=>{});}}
+    }else{
+      document.documentElement.removeAttribute('data-beta-display');
+      window.applyChristmasSeasonPrices?.();
+      var normalMusic=document.getElementById('retzefBackgroundMusic'),normalSource=normalMusic?.querySelector('source');
+      if(normalSource && normalSource.getAttribute('src')!=='/audio/christmas-background.mp3'){normalSource.setAttribute('src','/audio/christmas-background.mp3');if(normalMusic){normalMusic.load();var normalPlay=normalMusic.play();if(normalPlay&&typeof normalPlay.catch==='function')normalPlay.catch(()=>{});}}
+    }
     var value=beta||document.getElementById('retzef-version-value')?.textContent?.trim() || window.RETZEF_VERSION || '2.2.1';
     renderNotes(document,value);
     document.querySelectorAll('.release-banner-version').forEach(function(el){el.textContent=value;});

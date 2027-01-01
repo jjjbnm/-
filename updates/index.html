@@ -39,6 +39,13 @@
       if(!source)throw new Error('release_notes_missing');
       target.className='';
       target.appendChild(document.importNode(source,true));
+      try{
+        const betaState=JSON.parse(localStorage.getItem('retzef_developer_state')||'{}');
+        if(typeof betaState.beta==='string'&&betaState.beta.trim()){
+          const betaNotes=target.querySelector('.beta-season-notes');
+          if(betaNotes)betaNotes.style.display='block';
+        }
+      }catch(_){ }
       const requested=(location.pathname.match(/\/updates\/v([^\/]+)\/?$/)||[])[1];
       const currentSource=(doc.querySelector('#retzef-version')?.textContent?.match(/RETZEF_VERSION=['\"]([^'\"]+)/)||[])[1] || (doc.querySelector('[data-retzef-current-version]')?.textContent?.trim().replace(/^v/,''));
       const title=requested || currentSource;

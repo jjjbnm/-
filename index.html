@@ -1726,12 +1726,12 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
       <h3>🎨 צבע ראשי</h3>
       <div class="swatch-row" id="colorSwatches">
         <div class="swatch" data-a="#0A84FF" data-b="#0A84FF" style="background:#0A84FF;" title="iOS Liquid Glass (ברירת מחדל)"></div>
-        <div class="swatch active" data-a="#3b63e0" data-b="#7c3aed" style="background:linear-gradient(135deg,#3b63e0,#7c3aed);"></div>
+        <div class="swatch" data-a="#3b63e0" data-b="#7c3aed" style="background:linear-gradient(135deg,#3b63e0,#7c3aed);"></div>
         <div class="swatch" data-a="#e0439b" data-b="#f97316" style="background:linear-gradient(135deg,#e0439b,#f97316);"></div>
         <div class="swatch" data-a="#15803d" data-b="#22c55e" style="background:linear-gradient(135deg,#15803d,#22c55e);"></div>
         <div class="swatch" data-a="#0891b2" data-b="#22d3ee" style="background:linear-gradient(135deg,#0891b2,#22d3ee);"></div>
         <div class="swatch" data-a="#b91c1c" data-b="#f97316" style="background:linear-gradient(135deg,#b91c1c,#f97316);"></div>
-        <div class="swatch" data-a="#7c1230" data-b="#ef4444" style="background:linear-gradient(135deg,#7c1230,#ef4444);"></div>
+        <div class="swatch active" data-a="#7c1230" data-b="#ef4444" style="background:linear-gradient(135deg,#7c1230,#ef4444);" title="ערכת אדום (ברירת מחדל)"></div>
       </div>
     </div>
 
@@ -1752,7 +1752,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
         </div>
         <div class="toggle-row">
           <span style="font-size:14px; color:var(--muted);">צבע כפתור ראשי</span>
-          <input type="color" id="btnColorPicker" value="#3b63e0" style="width:44px; height:32px; border:none; border-radius:8px; background:none; cursor:pointer;">
+          <input type="color" id="btnColorPicker" value="#7c1230" style="width:44px; height:32px; border:none; border-radius:8px; background:none; cursor:pointer;">
         </div>
       </div>
 
@@ -2506,8 +2506,8 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
 
   const DEFAULTS = {
     theme: 'light',
-    accent: '#3b63e0',
-    accent2: '#7c3aed',
+    accent: '#7c1230',
+    accent2: '#ef4444',
     bg: '#f3f4f9',
     bg2: '#ffffff',
     glass: 'rgba(255,255,255,0.55)',
@@ -2531,7 +2531,7 @@ window.retzefCacheProfile=window.retzefCacheProfile||function(profile){try{if(pr
 
     darkToggle.classList.remove('on');
     document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-    document.querySelector('.swatch[data-a="#3b63e0"]').classList.add('active');
+    document.querySelector('.swatch[data-a="#7c1230"]').classList.add('active');
     document.getElementById('blurSlider').value = 18;
     document.getElementById('bgColorPicker').value = DEFAULTS.bg;
     document.getElementById('glassColorPicker').value = DEFAULTS.bg2;
